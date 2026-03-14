@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABHIMANYU Oversized Tee - TEJASVIN</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <p>FREE SHIPPING ON ALL PRE-PAID ORDERS!</p>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <a href="index.html" class="logo">
+                <h1>TEJASVIN</h1>
+            </a>
+
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" class="active">Catalog</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#" aria-label="Search"><i class="fas fa-search"></i></a>
+                <a href="#" aria-label="Log in" class="hide-mobile"><i class="far fa-user"></i></a>
+                <a href="checkout.html" aria-label="Cart" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartBadge">0</span>
+                </a>
+            </div>
+        </div>
+
+        <nav class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Catalog</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Log in</a></li>
+                <li class="mobile-socials">
+                    <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="MainContent">
+        <nav class="breadcrumbs container" aria-label="breadcrumbs">
+            <ol>
+                <li><a href="index.html">Home</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li><a href="#">Catalog</a></li>
+                <li><i class="fas fa-chevron-right"></i></li>
+                <li aria-current="page">ABHIMANYU Oversized Tee</li>
+            </ol>
+        </nav>
+
+        <section class="product-detail section-padding container">
+            <div class="product-layout">
+                
+                <!-- Product Image Gallery -->
+                <div class="product-gallery">
+                    <div class="main-image-container">
+                        <span class="badge sale-badge">Sale</span>
+                        <img src="https://placehold.co/600x800/1a1a1a/e0e0e0?text=ABHIMANYU" alt="ABHIMANYU Oversized Tee Front" class="main-image" id="mainProductImage">
+                    </div>
+                    <div class="thumbnail-list">
+                        <img src="https://placehold.co/600x800/1a1a1a/e0e0e0?text=ABHIMANYU" alt="Thumbnail 1" class="thumbnail active-thumb" onclick="updateMainImage(this)">
+                        <img src="https://placehold.co/600x800/1a1a1a/e0e0e0?text=BACK+VIEW" alt="Thumbnail 2" class="thumbnail" onclick="updateMainImage(this)">
+                        <img src="https://placehold.co/600x800/1a1a1a/e0e0e0?text=DETAIL" alt="Thumbnail 3" class="thumbnail" onclick="updateMainImage(this)">
+                    </div>
+                </div>
+
+                <!-- Product Information Form -->
+                <div class="product-info-column">
+                    <h1 class="product-title-large">ABHIMANYU Oversized Tee</h1>
+                    
+                    <div class="product-price-large">
+                        <span class="price-sale">Rs. 999.00</span>
+                        <span class="price-regular">Rs. 1,499.00</span>
+                        <span class="tax-note">Tax included.</span>
+                    </div>
+
+                    <form class="add-to-cart-form" id="addToCartForm">
+                        <input type="hidden" id="productName" value="ABHIMANYU Oversized Tee">
+                        <input type="hidden" id="productPrice" value="999">
+                        
+                        <div class="form-group selector-group">
+                            <label>Size</label>
+                            <div class="size-options">
+                                <label class="size-btn">
+                                    <input type="radio" name="size" value="S" required>
+                                    <span>S</span>
+                                </label>
+                                <label class="size-btn">
+                                    <input type="radio" name="size" value="M">
+                                    <span>M</span>
+                                </label>
+                                <label class="size-btn">
+                                    <input type="radio" name="size" value="L">
+                                    <span>L</span>
+                                </label>
+                                <label class="size-btn">
+                                    <input type="radio" name="size" value="XL">
+                                    <span>XL</span>
+                                </label>
+                                <label class="size-btn">
+                                    <input type="radio" name="size" value="XXL">
+                                    <span>XXL</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group quantity-wrapper">
+                            <label for="quantity">Quantity</label>
+                            <div class="quantity-input">
+                                <button type="button" class="qty-btn minus"><i class="fas fa-minus"></i></button>
+                                <input type="number" id="quantity" name="quantity" value="1" min="1" readonly>
+                                <button type="button" class="qty-btn plus"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline btn-full add-cart-btn" id="addToCartBtn">Add to cart</button>
+                            <button type="submit" class="btn btn-primary btn-full buy-now-btn">Buy it now</button>
+                        </div>
+                    </form>
+
+                    <div class="product-description">
+                        <h3>Description</h3>
+                        <p>The Abhimanyu Oversized Tee embodies the fearless spirit and unyielding focus of the young warrior. Designed for those who step into challenges without hesitation.</p>
+                        <ul>
+                            <li>240 GSM Premium Cotton</li>
+                            <li>Oversized Drop Shoulder Fit</li>
+                            <li>High-Density Puff Print detailing</li>
+                            <li>Bio-washed for maximum comfort</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Placeholder for related products -->
+        <section class="section-padding container text-center">
+            <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 2rem;">You may also like</h2>
+            <p>More products coming soon.</p>
+        </section>
+
+    </main>
+
+    <!-- Footer (Same as index) -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-title">Quick links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Search</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col newsletter-col">
+                    <h3 class="footer-title">Subscribe to our emails</h3>
+                    <form class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" placeholder="Email" required aria-label="Email Address">
+                            <button type="submit" aria-label="Subscribe"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2026, <a href="#">TEJASVIN</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

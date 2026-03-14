@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - TEJASVIN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ===== CHECKOUT PAGE SPECIFIC ===== */
+        .checkout-header-bar {
+            background-color: #0b0b0b;
+            border-bottom: 1px solid rgba(245,239,230,0.08);
+            padding: 1.5rem 0;
+        }
+        .checkout-header-inner {
+            max-width: 120rem;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .checkout-logo img {
+            width: 4.5rem;
+            height: 4.5rem;
+            border-radius: 50%;
+        }
+        .checkout-back {
+            font-size: 1.3rem;
+            color: rgba(245,239,230,0.6);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .checkout-back:hover { color: rgb(201,162,77); text-decoration: none; }
+        .checkout-back svg { width: 1.4rem; height: 1.4rem; }
+
+        /* Checkout layout */
+        .checkout-body {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            max-width: 120rem;
+            margin: 0 auto;
+            padding: 3rem 3rem 5rem;
+        }
+        @media (min-width: 750px) {
+            .checkout-body { grid-template-columns: 1.1fr 0.9fr; }
+        }
+
+        /* Form sections */
+        .checkout-form-wrap h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: rgb(245,239,230);
+            letter-spacing: 0.06rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(245,239,230,0.08);
+        }
+        .field-group { margin-bottom: 1.2rem; }
+        .field-group label {
+            display: block;
+            font-size: 1.2rem;
+            color: rgba(245,239,230,0.6);
+            margin-bottom: 0.5rem;
+        }
+        .field-group input,
+        .field-group select {
+            width: 100%;
+            background: transparent;
+            border: 1px solid rgba(245,239,230,0.2);
+            color: rgb(245,239,230);
+            font-family: Assistant, sans-serif;
+            font-size: 1.4rem;
+            padding: 1.1rem 1.2rem;
+            outline: none;
+            transition: border-color 0.2s;
+            border-radius: 0;
+            -webkit-appearance: none;
+        }
+        .field-group input:focus,
+        .field-group select:focus { border-color: rgba(245,239,230,0.5); }
+        .field-group input::placeholder { color: rgba(245,239,230,0.3); }
+        .field-group select option { background-color: #1a1a1a; color: rgb(245,239,230); }
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+        .field-row-3 { display: grid; grid-template-columns: 1fr 0.8fr 0.8fr; gap: 1.2rem; }
+
+        /* Payment section */
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid rgba(245,239,230,0.15);
+            cursor: pointer;
+            margin-bottom: 0.8rem;
+            transition: border-color 0.2s;
+        }
+        .payment-option:hover { border-color: rgba(201,162,77,0.4); }
+        .payment-option.active { border-color: rgb(201,162,77); }
+        .payment-option input[type="radio"] { accent-color: rgb(201,162,77); }
+        .payment-option-label {
+            font-size: 1.4rem;
+            color: rgba(245,239,230,0.85);
+        }
+        .payment-icons { display: flex; gap: 0.5rem; margin-left: auto; }
+        .payment-icons svg { width: 3.8rem; height: 2.4rem; }
+
+        .note-text {
+            font-size: 1.2rem;
+            color: rgba(245,239,230,0.45);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .note-text svg { width: 1.4rem; height: 1.4rem; flex-shrink: 0; }
+
+        /* Razorpay pay button */
+        .pay-now-btn {
+            width: 100%;
+            padding: 1.6rem;
+            background: rgb(201,162,77);
+            border: none;
+            color: #0b0b0b;
+            font-family: Assistant, sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 0.1rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            text-transform: uppercase;
+            margin-top: 2rem;
+        }
+        .pay-now-btn:hover { background: rgb(185,148,62); }
+        .pay-now-btn:active { transform: scale(0.99); }
+        .pay-now-btn:disabled { background: rgba(201,162,77,0.4); cursor: not-allowed; }
+
+        /* Order summary panel */
+        .checkout-summary-panel {
+            background-color: rgba(255,255,255,0.02);
+            border: 1px solid rgba(245,239,230,0.07);
+            padding: 2rem;
+            position: sticky;
+            top: 2rem;
+        }
+        .checkout-summary-panel h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: rgb(245,239,230);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(245,239,230,0.08);
+        }
+
+        /* Cart items in summary */
+        .summary-item {
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(245,239,230,0.06);
+        }
+        .summary-item-img-wrap { position: relative; flex-shrink: 0; }
+        .summary-item-img {
+            width: 6.4rem;
+            height: 8rem;
+            object-fit: cover;
+            background: #111;
+            display: block;
+        }
+        .summary-item-qty-badge {
+            position: absolute;
+            top: -0.6rem;
+            right: -0.6rem;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background: rgba(245,239,230,0.25);
+            color: rgb(245,239,230);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        .summary-item-info { flex: 1; }
+        .summary-item-name {
+            font-size: 1.3rem;
+            color: rgb(245,239,230);
+            margin-bottom: 0.3rem;
+        }
+        .summary-item-variant {
+            font-size: 1.2rem;
+            color: rgba(245,239,230,0.5);
+        }
+        .summary-item-price {
+            font-size: 1.3rem;
+            color: rgba(245,239,230,0.75);
+            white-space: nowrap;
+        }
+        .summary-empty {
+            color: rgba(245,239,230,0.4);
+            font-size: 1.3rem;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        /* Totals */
+        .summary-totals { margin-top: 1.5rem; }
+        .summary-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            color: rgba(245,239,230,0.65);
+            padding: 0.6rem 0;
+        }
+        .summary-total-row.grand {
+            border-top: 1px solid rgba(245,239,230,0.1);
+            margin-top: 0.8rem;
+            padding-top: 1.2rem;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: rgb(245,239,230);
+        }
+        .rzp-secure-note {
+            font-size: 1.1rem;
+            color: rgba(245,239,230,0.35);
+            text-align: center;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .rzp-secure-note img { height: 1.6rem; opacity: 0.6; }
+
+        /* Success state */
+        .payment-success-msg {
+            display: none;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        .payment-success-msg.visible { display: block; }
+        .success-icon {
+            width: 6rem;
+            height: 6rem;
+            border-radius: 50%;
+            background: rgba(201,162,77,0.15);
+            border: 2px solid rgb(201,162,77);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+        }
+        .success-icon svg { width: 3rem; height: 3rem; color: rgb(201,162,77); }
+        .payment-success-msg h2 {
+            font-size: 2rem;
+            color: rgb(245,239,230);
+            margin-bottom: 1rem;
+        }
+        .payment-success-msg p { color: rgba(245,239,230,0.6); font-size: 1.4rem; }
+        .payment-id-badge {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            background: rgba(201,162,77,0.1);
+            border: 1px solid rgba(201,162,77,0.3);
+            color: rgb(201,162,77);
+            font-size: 1.2rem;
+            margin: 1.5rem 0;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body class="gradient">
+
+    <!-- Checkout Header -->
+    <div class="checkout-header-bar">
+        <div class="checkout-header-inner">
+            <a href="index.html" class="checkout-logo">
+                <img src="//tejasvin.in/cdn/shop/files/YOu.png?v=1771092151&width=200" alt="TEJASVIN">
+            </a>
+            <a href="javascript:history.back()" class="checkout-back">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10"><path fill="currentColor" fill-rule="evenodd" d="M5.463 9.192a.5.5 0 0 1-.817.162l-4-4a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.207 4.5H13a.5.5 0 0 1 0 1H2.207l3.147 3.146a.5.5 0 0 1 .109.546" clip-rule="evenodd"/></svg>
+                Return to store
+            </a>
+        </div>
+    </div>
+
+    <main id="MainContent">
+
+        <!-- Success Message (hidden until payment done) -->
+        <div class="payment-success-msg" id="successMsg" style="max-width:60rem;margin:0 auto;">
+            <div class="success-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h2>Payment Successful!</h2>
+            <p>Thank you for your order. We'll send a confirmation to your email shortly.</p>
+            <div class="payment-id-badge" id="paymentIdDisplay"></div>
+            <a href="index.html" class="pay-now-btn" style="display:inline-block;text-decoration:none;margin-top:2rem;">Continue Shopping</a>
+        </div>
+
+        <div class="checkout-body" id="checkoutBody">
+            <!-- Left: Forms -->
+            <div class="checkout-form-wrap">
+
+                <h2>Contact information</h2>
+                <div class="field-group">
+                    <label for="co-email">Email</label>
+                    <input type="email" id="co-email" placeholder="you@example.com" required>
+                </div>
+
+                <h2 style="margin-top:2.5rem;">Shipping address</h2>
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="co-fname">First name</label>
+                        <input type="text" id="co-fname" placeholder="First name" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="co-lname">Last name</label>
+                        <input type="text" id="co-lname" placeholder="Last name" required>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label for="co-address">Address</label>
+                    <input type="text" id="co-address" placeholder="House no., Street, Area" required>
+                </div>
+                <div class="field-group">
+                    <label for="co-apt">Apartment, suite, etc. (optional)</label>
+                    <input type="text" id="co-apt" placeholder="">
+                </div>
+                <div class="field-row-3">
+                    <div class="field-group">
+                        <label for="co-city">City</label>
+                        <input type="text" id="co-city" placeholder="City" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="co-state">State</label>
+                        <select id="co-state" required>
+                            <option value="" disabled selected>State</option>
+                            <option>Andhra Pradesh</option><option>Arunachal Pradesh</option>
+                            <option>Assam</option><option>Bihar</option><option>Chhattisgarh</option>
+                            <option>Goa</option><option>Gujarat</option><option>Haryana</option>
+                            <option>Himachal Pradesh</option><option>Jharkhand</option>
+                            <option>Karnataka</option><option>Kerala</option>
+                            <option>Madhya Pradesh</option><option>Maharashtra</option>
+                            <option>Manipur</option><option>Meghalaya</option><option>Mizoram</option>
+                            <option>Nagaland</option><option>Odisha</option><option>Punjab</option>
+                            <option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option>
+                            <option>Telangana</option><option>Tripura</option>
+                            <option>Uttar Pradesh</option><option>Uttarakhand</option>
+                            <option>West Bengal</option><option>Delhi</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="co-pin">PIN code</label>
+                        <input type="text" id="co-pin" placeholder="000000" maxlength="6" required>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label for="co-phone">Phone</label>
+                    <input type="tel" id="co-phone" placeholder="+91 00000 00000" required>
+                </div>
+
+                <h2 style="margin-top:2.5rem;">Payment</h2>
+                <p class="note-text">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 19"><path fill="currentColor" fill-rule="evenodd" d="M11.854 5.146a.5.5 0 0 1 0 .708l-5 5a.5.5 0 0 1-.708-.708l5-5a.5.5 0 0 1 .708 0" clip-rule="evenodd"/><path fill="currentColor" fill-rule="evenodd" d="M11.854 10.854a.5.5 0 0 1-.708 0l-5-5a.5.5 0 0 1 .708-.708l5 5a.5.5 0 0 1 0 .708" clip-rule="evenodd"/></svg>
+                    All transactions are secure and encrypted via Razorpay.
+                </p>
+
+                <!-- Razorpay handles card/UPI/netbanking via its own modal -->
+                <label class="payment-option active">
+                    <input type="radio" name="payment" value="razorpay" checked>
+                    <span class="payment-option-label">Pay via Razorpay (Card / UPI / Netbanking / Wallets)</span>
+                    <div class="payment-icons">
+                        <svg viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg"><path opacity=".07" d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z"/><path fill="#fff" d="M35 1c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2h32"/><circle fill="#EB001B" cx="15" cy="12" r="7"/><circle fill="#F79E1B" cx="23" cy="12" r="7"/><path fill="#FF5F00" d="M22 12c0-2.4-1.2-4.5-3-5.7-1.8 1.3-3 3.4-3 5.7s1.2 4.5 3 5.7c1.8-1.2 3-3.3 3-5.7z"/></svg>
+                        <svg viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg"><path opacity=".07" d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.4 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.4-3-3-3z"/><path fill="#fff" d="M35 1c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2h32"/><path d="M28.3 10.1H28c-.4 1-.7 1.5-1 3h1.9c-.3-1.5-.3-2.2-.6-3zm2.9 5.9h-1.7c-.1 0-.1 0-.2-.1l-.2-.9-.1-.2h-2.4c-.1 0-.2 0-.2.2l-.3.9c0 .1-.1.1-.1.1h-2.1l.2-.5L27 8.7c0-.5.3-.7.8-.7h1.5c.1 0 .2 0 .2.2l1.4 6.5c.1.4.2.7.2 1.1.1.1.1.1.1.2zm-13.4-.3l.4-1.8c.1 0 .2.1.2.1.7.3 1.4.5 2.1.4.2 0 .5-.1.7-.2.5-.2.5-.7.1-1.1-.2-.2-.5-.3-.8-.5-.4-.2-.8-.4-1.1-.7-1.2-1-.8-2.4-.1-3.1.6-.4.9-.8 1.7-.8 1.2 0 2.5 0 3.1.2h.1c-.1.6-.2 1.1-.4 1.7-.5-.2-1-.4-1.5-.4-.3 0-.6 0-.9.1-.2 0-.3.1-.4.2-.2.2-.2.5 0 .7l.5.4c.4.2.8.4 1.1.6.5.3 1 .8 1.1 1.4.2.9-.1 1.7-.9 2.3-.5.4-.7.6-1.4.6-1.4 0-2.5.1-3.4-.2-.1.2-.1.2-.2.1zm-3.5.3c.1-.7.1-.7.2-1 .5-2.2 1-4.5 1.4-6.7.1-.2.1-.3.3-.3H18c-.2 1.2-.4 2.1-.7 3.2-.3 1.5-.6 3-1 4.5 0 .2-.1.2-.3.2M5 8.2c0-.1.2-.2.3-.2h3.4c.5 0 .9.3 1 .8l.9 4.4c0 .1 0 .1.1.2 0-.1.1-.1.1-.1l2.1-5.1c-.1-.1 0-.2.1-.2h2.1c0 .1 0 .1-.1.2l-3.1 7.3c-.1.2-.1.3-.2.4-.1.1-.3 0-.5 0H9.7c-.1 0-.2 0-.2-.2L7.9 9.5c-.2-.2-.5-.5-.9-.6-.6-.3-1.7-.5-1.9-.5L5 8.2z" fill="#142688"/></svg>
+                    </div>
+                </label>
+
+                <button class="pay-now-btn" id="payNowBtn" type="button">
+                    Pay Now — <span id="payBtnTotal">Rs. 0.00</span>
+                </button>
+                <p class="rzp-secure-note">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 19"><path fill="currentColor" fill-rule="evenodd" d="M9 1a6 6 0 0 1 6 6v1h.5a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 15.5 18h-13A1.5 1.5 0 0 1 1 16.5v-7A1.5 1.5 0 0 1 2.5 8H3V7a6 6 0 0 1 6-6m0 10a1 1 0 1 0 0 2 1 1 0 0 0 0-2m0-9a5 5 0 0 0-5 5v1h10V7a5 5 0 0 0-5-5" clip-rule="evenodd"/></svg>
+                    Secured by Razorpay
+                </p>
+            </div>
+
+            <!-- Right: Order Summary -->
+            <div>
+                <div class="checkout-summary-panel">
+                    <h2>Order summary</h2>
+                    <div id="summaryItems">
+                        <p class="summary-empty" id="emptyCartMsg">Your cart is empty.</p>
+                    </div>
+                    <div class="summary-totals">
+                        <div class="summary-total-row">
+                            <span>Subtotal</span>
+                            <span id="summarySubtotal">Rs. 0.00</span>
+                        </div>
+                        <div class="summary-total-row">
+                            <span>Shipping</span>
+                            <span style="color: rgb(201,162,77);">Free</span>
+                        </div>
+                        <div class="summary-total-row grand">
+                            <span>Total</span>
+                            <span id="summaryTotal">Rs. 0.00</span>
+                        </div>
+                        <p style="font-size:1.1rem;color:rgba(245,239,230,0.35);margin-top:0.5rem;">Including taxes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Razorpay SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        // ===== Render cart items in summary =====
+        function fmt(n) { return 'Rs. ' + n.toFixed(2); }
+
+        function renderSummary() {
+            const cart = Cart.get();
+            const container = document.getElementById('summaryItems');
+            const emptyMsg = document.getElementById('emptyCartMsg');
+            const subtotalEl = document.getElementById('summarySubtotal');
+            const totalEl = document.getElementById('summaryTotal');
+            const payBtnTotal = document.getElementById('payBtnTotal');
+
+            if (!cart.length) {
+                emptyMsg.style.display = 'block';
+                subtotalEl.textContent = 'Rs. 0.00';
+                totalEl.textContent = 'Rs. 0.00';
+                payBtnTotal.textContent = 'Rs. 0.00';
+                return;
+            }
+            emptyMsg.style.display = 'none';
+
+            // Remove existing items (keep emptyMsg)
+            container.querySelectorAll('.summary-item').forEach(el => el.remove());
+
+            cart.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'summary-item';
+                div.innerHTML = `
+                    <div class="summary-item-img-wrap">
+                        <img class="summary-item-img" src="${item.image || ''}" alt="${item.name}" onerror="this.style.background='#111'">
+                        <span class="summary-item-qty-badge">${item.qty || 1}</span>
+                    </div>
+                    <div class="summary-item-info">
+                        <div class="summary-item-name">${item.name}</div>
+                        <div class="summary-item-variant">Size: ${item.size || '—'}</div>
+                    </div>
+                    <div class="summary-item-price">${fmt(item.price * (item.qty || 1))}</div>
+                `;
+                container.appendChild(div);
+            });
+
+            const total = Cart.totalRupees();
+            subtotalEl.textContent = fmt(total);
+            totalEl.textContent = fmt(total);
+            payBtnTotal.textContent = fmt(total);
+        }
+
+        renderSummary();
+
+        // ===== Pay Now button =====
+        document.getElementById('payNowBtn').addEventListener('click', function () {
+            const cart = Cart.get();
+            if (!cart.length) { alert('Your cart is empty.'); return; }
+
+            const email = document.getElementById('co-email').value.trim();
+            const fname = document.getElementById('co-fname').value.trim();
+            const lname = document.getElementById('co-lname').value.trim();
+            const phone = document.getElementById('co-phone').value.trim();
+            const address = document.getElementById('co-address').value.trim();
+
+            if (!email || !fname || !lname || !phone || !address) {
+                alert('Please fill in all required fields before paying.');
+                return;
+            }
+
+            const description = cart.map(i => `${i.name} (${i.size}) x${i.qty || 1}`).join(', ');
+            const totalPaise = Cart.totalPaise();
+
+            openRazorpay({
+                amount: totalPaise,
+                description: description,
+                prefill: {
+                    name: fname + ' ' + lname,
+                    email: email,
+                    contact: phone
+                },
+                onSuccess: function (response) {
+                    Cart.clear();
+                    document.getElementById('checkoutBody').style.display = 'none';
+                    const successEl = document.getElementById('successMsg');
+                    successEl.classList.add('visible');
+                    const pidEl = document.getElementById('paymentIdDisplay');
+                    if (response.razorpay_payment_id) {
+                        pidEl.textContent = 'Payment ID: ' + response.razorpay_payment_id;
+                    } else {
+                        pidEl.style.display = 'none';
+                    }
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
