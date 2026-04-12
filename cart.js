@@ -3,7 +3,7 @@ const CART_KEY = 'tejasvin_cart';
 
 // !! Set this to your Render backend URL after deploying !!
 // Example: 'https://tejasvin-backend.onrender.com'
-const BACKEND_URL = 'https://tejasvinbackend.onrender.com';
+const BACKEND_URL = 'https://tejasvin-costumers.onrender.com';
 
 const Cart = {
     get() {
@@ -37,6 +37,16 @@ const Cart = {
     },
     count() {
         return this.get().reduce((sum, item) => sum + (item.qty || 1), 0);
+    },
+    // Remove stale items that were added before the price fix (price = 0 or missing)
+    cleanupZeroPriceItems() {
+        const cart = this.get();
+        const cleaned = cart.filter(item => item.price && parseFloat(item.price) > 0);
+        if (cleaned.length !== cart.length) {
+            this.save(cleaned);
+            return true; // items were removed
+        }
+        return false;
     }
 };
 

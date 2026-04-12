@@ -1,202 +1,513 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ABHIMANYU Oversized Tee - TEJASVIN</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <link rel="stylesheet" href="styles.css">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+ <link rel="icon" type="image/jpeg" href="/orders/logo.jpeg">
+ <title>ABHIMANYU Oversized Tee — TEJASVIN</title>
+ <meta name="description" content="ABHIMANYU Oversized Tee - 240 GSM Premium Cotton Cultural Apparel by TEJASVIN">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="/styles.css">
+ <style>
+ /* Page Loader */
+ #pageLoader {
+ position: fixed;
+ inset: 0;
+ z-index: 9999;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ background: #080808;
+ transition: opacity 0.5s ease, visibility 0.5s ease;
+ }
+ #pageLoader.fade-out {
+ opacity: 0;
+ visibility: hidden;
+ }
+ .loader-spinner {
+ position: relative;
+ width: 72px;
+ height: 72px;
+ margin-bottom: 24px;
+ }
+ .loader-ring {
+ position: absolute;
+ inset: 0;
+ border-radius: 50%;
+ border: 2.5px solid transparent;
+ border-top-color: rgb(201,162,77);
+ animation: spin 1s linear infinite;
+ }
+ .loader-ring:nth-child(2) {
+ inset: 8px;
+ border-top-color: rgba(201,162,77,0.5);
+ animation-duration: 1.4s;
+ animation-direction: reverse;
+ }
+ .loader-ring:nth-child(3) {
+ inset: 16px;
+ border-top-color: rgba(201,162,77,0.25);
+ animation-duration: 1.8s;
+ }
+ .loader-center {
+ position: absolute;
+ inset: 0;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-family: 'Playfair Display', Georgia, serif;
+ font-size: 1.6rem;
+ font-weight: 700;
+ color: rgb(201,162,77);
+ letter-spacing: 0.05em;
+ }
+ .loader-text {
+ font-family: 'Inter', sans-serif;
+ font-size: 1.1rem;
+ font-weight: 500;
+ color: rgba(245,239,230,0.5);
+ letter-spacing: 0.15em;
+ text-transform: uppercase;
+ animation: pulse-text 1.5s ease-in-out infinite;
+ }
+ @keyframes spin {
+ to { transform: rotate(360deg); }
+ }
+ @keyframes pulse-text {
+ 0%, 100% { opacity: 0.4; }
+ 50% { opacity: 1; }
+ }
+ </style>
+
+ <!-- Firebase SDK (compat) -->
+ <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+ <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+ <script>
+ const FIREBASE_CONFIG = {
+ apiKey: "AIzaSyA_AHloj4DZbbm5QKEu6k9jTfXQwS44y-0",
+ authDomain: "tejasvin-227ee.firebaseapp.com",
+ databaseURL: "https://tejasvin-227ee-default-rtdb.firebaseio.com",
+ projectId: "tejasvin-227ee",
+ storageBucket: "tejasvin-227ee.firebasestorage.app",
+ messagingSenderId: "692780185552",
+ appId: "1:692780185552:web:ee5c9b0a02d7d50d8d6bd5",
+ measurementId: "G-JTTR0BPKTV"
+ };
+ if (!firebase.apps.length) {
+ firebase.initializeApp(FIREBASE_CONFIG);
+ }
+ const db = firebase.database();
+ </script>
+ <meta name="theme-color" content="#080808">
+ <meta name="mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+ <meta name="apple-mobile-web-app-title" content="TEJASVIN">
+ <link rel="manifest" href="/manifest.json">
+ <link rel="apple-touch-icon" href="/orders/logo.jpeg">
+ <link rel="stylesheet" href="/responsive.css">
 </head>
-<body>
-    <!-- Announcement Bar -->
-    <div class="announcement-bar">
-        <p>FREE SHIPPING ON ALL PRE-PAID ORDERS!</p>
+
+<body class="gradient">
+
+ <!-- Page Loader -->
+ <div id="pageLoader">
+ <div class="loader-spinner">
+ <div class="loader-ring"></div>
+ <div class="loader-ring"></div>
+ <div class="loader-ring"></div>
+ <div class="loader-center">T</div>
+ </div>
+ <div class="loader-text">Loading Product...</div>
+ </div>
+
+ <!-- â•â•â• MARQUEE BANNER â•â•â• -->
+ <div class="marquee-banner">
+ <marquee behavior="scroll" direction="left" scrollamount="4">
+ ✦ FREE SHIPPING ON PREPAID ORDERS &nbsp;<span class="marquee-sep">|</span>&nbsp; 240 GSM PREMIUM COTTON &nbsp;<span class="marquee-sep">|</span>&nbsp; CULTURAL STREETWEAR &nbsp;<span class="marquee-sep">|</span>&nbsp; UNISEX OVERSIZED FIT &nbsp;<span class="marquee-sep">|</span>&nbsp; HIGH-DENSITY PUFF PRINT &nbsp;<span class="marquee-sep">|</span>&nbsp; WEAR THE LEGACY &nbsp;<span class="marquee-sep">|</span>&nbsp; BIO-WASHED SOFT FABRIC &nbsp;<span class="marquee-sep">|</span>
+ </marquee>
+ </div>
+
+ <!-- Header -->
+ <div class="header-wrapper color-scheme-3 gradient">
+ <header class="header page-width">
+ <button class="header__icon header__icon--menu" id="mobileMenuBtn" aria-label="Menu">
+ <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-hamburger" viewBox="0 0 18 16">
+ <path fill="currentColor"
+ d="M1 .5a.5.5 0 1 0 0 1h15.71a.5.5 0 0 0 0-1zM.5 8a.5.5 0 0 1 .5-.5h15.71a.5.5 0 0 1 0 1H1A.5.5 0 0 1 .5 8m0 7a.5.5 0 0 1 .5-.5h15.71a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5" />
+ </svg>
+ <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-close hidden" viewBox="0 0 18 17">
+ <path fill="currentColor"
+ d="M.865 15.978a.5.5 0 0 0 .707.707l7.433-7.431 7.579 7.282a.501.501 0 0 0 .846-.37.5.5 0 0 0-.153-.351L9.712 8.546l7.417-7.416a.5.5 0 1 0-.707-.708L8.991 7.853 1.413.573a.5.5 0 1 0-.693.72l7.563 7.268z" />
+ </svg>
+ </button>
+ <h1 class="header__heading">
+ <a href="/" class="header__heading-link">
+ <div class="header__heading-logo-wrapper">
+ <img src="orders/logo.jpeg" alt="TEJASVIN" width="50" height="50" class="header__heading-logo">
+ </div>
+ </a>
+ </h1>
+ <nav class="header__inline-menu">
+ <ul class="list-menu list-menu--inline" role="list">
+ <li><a href="/" class="header__menu-item link link--text"><span>Home</span></a></li>
+ <li><a href="/catalog/" class="header__menu-item link link--text"><span
+ class="header__active-menu-item">Catalog</span></a></li>
+ <li><a href="/contact-us/" class="header__menu-item link link--text"><span>Contact Us</span></a>
+ </li>
+ <li><a href="/shipping-policy/" class="header__menu-item link link--text"><span>Shipping
+ Policy</span></a></li>
+ <li><a href="/privacy-policy/" class="header__menu-item link link--text"><span>Privacy
+ Policy</span></a></li>
+ <li><a href="/terms-of-service/" class="header__menu-item link link--text"><span>Terms of
+ Service</span></a></li>
+ <li><a href="/refund-policy/" class="header__menu-item link link--text"><span>Refund
+ Policy</span></a></li>
+ </ul>
+ </nav>
+ <div class="header__icons">
+ <button class="header__icon header__icon--search link" aria-label="Search" id="searchBtn" title="Search">
+ <svg fill="none" class="icon icon-search" viewBox="0 0 18 19">
+ <path fill="currentColor" fill-rule="evenodd"
+ d="M11.03 11.68A5.784 5.784 0 1 1 2.85 3.5a5.784 5.784 0 0 1 8.18 8.18m.26 1.12a6.78 6.78 0 1 1 .72-.7l5.4 5.4a.5.5 0 1 1-.71.7z"
+ clip-rule="evenodd" />
+ </svg>
+ </button>
+ <a href="/wishlist/" class="header__icon header__icon--wishlist link small-hide" aria-label="Wishlist" id="wishlistBtn" title="My Wishlist" style="position:relative;">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:2rem;height:2rem;">
+ <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+ </svg>
+ <span class="cart-count-badge" id="wishlistBadge" style="background:rgb(224,85,85);">0</span>
+ </a>
+ <a href="/orders/" class="header__icon header__icon--account link " aria-label="Log in" title="My Orders" id="accountBtn">
+ <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-account" viewBox="0 0 18 19">
+ <path fill="currentColor" fill-rule="evenodd"
+ d="M6 4.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-4a4 4 0 1 0 0 8 4 4 0 0 0 0-8m5.58 12.15c1.12.82 1.83 2.24 1.91 4.85H1.51c.08-2.6.79-4.03 1.9-4.85C4.66 11.75 6.5 11.5 9 11.5s4.35.26 5.58 1.15M9 10.5c-2.5 0-4.65.24-6.17 1.35C1.27 12.98.5 14.93.5 18v.5h17V18c0-3.07-.77-5.02-2.33-6.15-1.52-1.1-3.67-1.35-6.17-1.35"
+ clip-rule="evenodd" />
+ </svg>
+ </a>
+ <a href="#" class="header__icon header__icon--cart link" id="cartBtn" aria-label="Cart" title="Cart">
+ <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-cart" viewBox="0 0 40 40">
+ <path fill="currentColor" fill-rule="evenodd"
+ d="M15.75 11.8h-3.16l-.77 11.6a5 5 0 0 0 4.99 5.34h7.38a5 5 0 0 0 4.99-5.33L28.4 11.8zm0 1h-2.22l-.71 10.67a4 4 0 0 0 3.99 4.27h7.38a4 4 0 0 0 4-4.27l-.72-10.67h-2.22v.63a4.75 4.75 0 1 1-9.5 0zm8.5 0h-7.5v.63a3.75 3.75 0 1 0 7.5 0z" />
+ </svg>
+ <span class="cart-count-badge" id="cartBadge">0</span>
+ </a>
+ </div>
+ </header>
+
+ </div>
+ <!-- ── MOBILE MENU DRAWER ── -->
+ <div class="menu-drawer gradient color-scheme-3" id="menuDrawer">
+ <div class="menu-drawer__inner-container">
+ <div class="menu-drawer__navigation-container">
+ <nav class="menu-drawer__navigation">
+ <ul class="menu-drawer__menu list-menu" role="list">
+ <li><a href="/" class="menu-drawer__menu-item list-menu__item link">Home</a></li>
+ <li><a href="/catalog/" class="menu-drawer__menu-item list-menu__item link">Catalog</a></li>
+ <li><a href="/contact-us/" class="menu-drawer__menu-item list-menu__item link">Contact Us</a></li>
+ <li><a href="/shipping-policy/" class="menu-drawer__menu-item list-menu__item link">Shipping Policy</a></li>
+ <li><a href="/privacy-policy/" class="menu-drawer__menu-item list-menu__item link">Privacy Policy</a></li>
+ <li><a href="/terms-of-service/" class="menu-drawer__menu-item list-menu__item link">Terms of Service</a></li>
+ <li><a href="/refund-policy/" class="menu-drawer__menu-item list-menu__item link">Refund Policy</a></li>
+ <li><a href="/orders/" class="menu-drawer__menu-item list-menu__item link">My Orders</a></li>
+ </ul>
+ </nav>
+ </div>
+ </div>
+ </div>
+ <main id="MainContent" role="main" tabindex="-1">
+ <section class="product-section color-scheme-3 gradient">
+ <div class="page-width">
+ <nav class="breadcrumbs" aria-label="Breadcrumb">
+ <ol class="list-unstyled">
+ <li><a href="/" class="link">Home</a></li>
+ <li><a href="/catalog/" class="link">Catalog</a></li>
+ <li aria-current="page">Product</li>
+ </ol>
+ </nav>
+
+ <div class="product-layout">
+ <!-- Left: Media -->
+ <div class="product__media-wrapper">
+ <div class="product__media">
+ <img id="mainProductImage" src="" alt="Product Image" onerror="this.src='/orders/logo.jpeg'">
+ </div>
+ <div class="thumbnail-scroller" id="thumbnailScroller">
+ <!-- Thumbnails added by script.js -->
+ </div>
+ </div>
+
+ <!-- Right: Info -->
+ <div class="product__info-container">
+ <h1 class="product__title">Loading...</h1>
+ 
+ <div class="product__price">
+ <span class="price-item--sale" id="productPriceSale">Rs. 0</span>
+ <span class="price-item--regular" id="productPriceRegular">Rs. 0</span>
+ </div>
+ 
+ <p class="product__tax-note">Tax included.</p>
+
+ <div class="product__stock-status" id="productStockStatus" style="margin-bottom: 2rem; font-weight: 600;"></div>
+
+ <div class="product__description" id="productDescription">
+ Loading description...
+ </div>
+
+ <div class="product-form">
+ <div class="product-form__input">
+ <label class="form__label">Size</label>
+ <div class="swatch-list" id="sizeOptionsContainer">
+ <!-- Sizes added by script.js -->
+ </div>
+ </div>
+
+ <div class="product-form__input">
+ <label class="form__label">Quantity</label>
+ <div style="display: flex; align-items: center; gap: 1rem;">
+ <button type="button" class="qty-btn minus">-</button>
+ <input type="number" id="quantity" value="1" min="1" readonly>
+ <button type="button" class="qty-btn plus">+</button>
+ </div>
+ </div>
+
+ <div class="product-form__submit-wrapper">
+ <button id="addToCartBtn" class="product-form__cart-submit" data-name="" data-price="" data-image="">
+ Add to Cart
+ </button>
+ <button id="buyNowBtn" class="product-form__buy-it-now" data-name="" data-price="" data-image="">
+ Buy It Now
+ </button>
+ <button id="productWishlistBtn" class="product-wishlist-btn" type="button" aria-label="Save to Wishlist">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+ <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+ </svg>
+ Save to Wishlist
+ </button>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Related Products -->
+ <section class="related-products color-scheme-3 gradient">
+ <div class="page-width">
+ <hr class="section-divider">
+ <h2 class="related-products__title">You may also like</h2>
+ <ul class="grid product-grid grid--4-col-desktop grid--2-col-tablet-down" id="relatedProductsGrid" role="list">
+ <!-- Products dynamically loaded -->
+ </ul>
+ </div>
+ </section>
+
+ <!-- For You — Personalized Recommendations -->
+ <section class="related-products color-scheme-3 gradient" id="forYouSection" style="padding-top:0;">
+ <div class="page-width">
+ <hr class="section-divider">
+ <h2 class="related-products__title" style="display:flex;align-items:center;gap:0.8rem;">
+ ✦ Recommended for You
+ <span style="font-size:1.1rem;font-weight:500;color:rgba(201,162,77,0.7);font-family:'Inter',sans-serif;letter-spacing:0.04em;">Based on your browsing</span>
+ </h2>
+ <ul class="grid product-grid grid--4-col-desktop grid--2-col-tablet-down" id="forYouGrid" role="list">
+ <!-- Personalized recs dynamically loaded -->
+ </ul>
+ </div>
+ </section>
+ </main>
+
+ <!-- Footer -->
+ <footer class="footer color-scheme-3 gradient">
+ <div class="footer__content-top page-width">
+ <div class="footer__blocks-wrapper grid grid--1-col grid--2-col grid--4-col-tablet">
+ <div class="footer-block grid__item">
+ <h2 class="footer-block__heading inline-richtext">About Us</h2>
+ <div class="footer-block__details-content rte">
+ <p>TEJASVIN was created to bring the spirit of Ancient Bharat into modern streetwear.</p>
+ <p>Wear the legacy. Stand in your power.</p>
+ <p>— Team TEJASVIN</p>
+ </div>
+ </div>
+ <div class="footer-block grid__item footer-block--menu">
+ <h2 class="footer-block__heading inline-richtext">Quick links</h2>
+ <ul class="footer-block__details-content list-unstyled">
+ <li><a href="/catalog/"
+ class="link link--text list-menu__item list-menu__item--link">Catalog</a></li>
+ <li><a href="/privacy-policy/"
+ class="link link--text list-menu__item list-menu__item--link">Privacy Policy</a></li>
+ <li><a href="/shipping-policy/"
+ class="link link--text list-menu__item list-menu__item--link">Shipping Policy</a></li>
+ <li><a href="/refund-policy/"
+ class="link link--text list-menu__item list-menu__item--link">Refund Policy</a></li>
+ <li><a href="/contact-us/" class="link link--text list-menu__item list-menu__item--link">Contact
+ Information</a></li>
+ </ul>
+ </div>
+ </div>
+ <div class="footer-block--newsletter">
+ <div class="footer-block__newsletter">
+ <h2 class="footer-block__heading inline-richtext">Subscribe to our emails</h2>
+ <form class="footer__newsletter newsletter-form" id="newsletterForm">
+ <div class="newsletter-form__field-wrapper">
+ <div class="field">
+ <input id="NewsletterForm" type="email" name="email" class="field__input"
+ placeholder="Email" aria-required="true" required>
+ <label class="field__label" for="NewsletterForm">Email</label>
+ <button type="submit" class="newsletter-form__button field__button"
+ aria-label="Subscribe">
+ <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-arrow"
+ viewBox="0 0 14 10">
+ <path fill="currentColor" fill-rule="evenodd"
+ d="M8.537.808a.5.5 0 0 1 .817-.162l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 1 1-.708-.708L11.793 5.5H1a.5.5 0 0 1 0-1h10.793L8.646 1.354a.5.5 0 0 1-.109-.546"
+ clip-rule="evenodd" />
+ </svg>
+ </button>
+ </div>
+ </div>
+ </form>
+ </div>
+ </div>
+ </div>
+ <div class="footer__content-bottom">
+ <div class="footer__content-bottom-wrapper page-width">
+ <div class="footer__copyright caption">
+ <small class="copyright__content">&copy; 2026, <a href="/">TEJASVIN</a></small>
+ <ul class="policies list-unstyled">
+ <li><small class="copyright__content"><a href="/privacy-policy/">Privacy policy</a></small></li>
+ <li><small class="copyright__content"><a href="/refund-policy/">Refund policy</a></small></li>
+ <li><small class="copyright__content"><a href="/shipping-policy/">Shipping policy</a></small>
+ </li>
+ <li><small class="copyright__content"><a href="/terms-of-service/">Terms of service</a></small>
+ </li>
+ </ul>
+ </div>
+ </div>
+ </div>
+ </footer>
+
+ <!-- Cart Overlay + Drawer -->
+ <div class="cart-overlay" id="cartOverlay"></div>
+ <div class="cart-drawer color-scheme-3" id="cartDrawer">
+ <div class="cart-drawer__header">
+ <span class="cart-drawer__title">Your Cart</span>
+ <button class="cart-drawer__close" id="cartCloseBtn" aria-label="Close cart">
+ <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 17">
+ <path fill="currentColor"
+ d="M.865 15.978a.5.5 0 0 0 .707.707l7.433-7.431 7.579 7.282a.501.501 0 0 0 .846-.37.5.5 0 0 0-.153-.351L9.712 8.546l7.417-7.416a.5.5 0 1 0-.707-.708L8.991 7.853 1.413.573a.5.5 0 1 0-.693.72l7.563 7.268z" />
+ </svg>
+ </button>
+ </div>
+ <div class="cart-drawer__body" id="cartDrawerItems">
+ <p class="cart-drawer__empty">Your cart is empty.</p>
+ </div>
+ <div class="cart-drawer__footer">
+ <div class="cart-drawer__subtotal-row">
+ <span class="cart-drawer__subtotal-label">Subtotal</span>
+ <span id="cartDrawerSubtotal">Rs. 0</span>
+ </div>
+ <a href="/checkout/" class="cart-drawer__checkout">Checkout &rarr;</a>
+ </div>
+ </div>
+
+ <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+ <script src="/cart.js"></script>
+ <script src="/script.js"></script>
+ <script src="/auth.js"></script>
+ <script src="/theme.js"></script>
+ <script src="/mobile.js"></script>
+
+ <!-- Tejasvin AI Float Button & Chat Panel -->
+ <button id="aiChatBtn" aria-label="Ask Tejasvin AI" title="Ask Tejasvin AI">
+ ✦
+ </button>
+ <div id="aiChatPanel" role="dialog" aria-label="Tejasvin AI Assistant">
+ <div class="ai-panel__header">
+ <div class="ai-panel__title">
+ <span>✦</span>
+ Tejasvin AI
+ <span class="ai-panel__badge">BETA</span>
+ </div>
+ <button class="ai-panel__close" id="aiChatClose" aria-label="Close AI chat">✕</button>
+ </div>
+ <div id="aiChatMessages"></div>
+ <div class="ai-panel__input-row">
+ <input id="aiChatInput" type="text" placeholder="Ask about sizing, fabric, delivery…" autocomplete="off">
+ <button id="aiChatSend" aria-label="Send message">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:1.8rem;height:1.8rem;">
+ <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round"/>
+ </svg>
+ </button>
+ </div>
+ </div>
+
+ <!-- Product page wishlist logic -->
+ <script>
+ document.addEventListener('DOMContentLoaded', () => {
+ const wishBtn = document.getElementById('productWishlistBtn');
+ if (!wishBtn) return;
+ // Update state after products load (wait for PRODUCTS)
+ const poll = setInterval(() => {
+ const urlParams = new URLSearchParams(window.location.search);
+ const pid = urlParams.get('id');
+ if (!pid) { clearInterval(poll); return; }
+ clearInterval(poll);
+ const isWl = typeof Wishlist !== 'undefined' && Wishlist.has(pid);
+ wishBtn.classList.toggle('is-wishlisted', isWl);
+ const svg = wishBtn.querySelector('svg path');
+ if (svg) svg.setAttribute('fill', isWl ? 'currentColor' : 'none');
+ wishBtn.querySelector('span, :last-child') && (wishBtn.lastChild.textContent = isWl ? ' Wishlisted ♥' : ' Save to Wishlist');
+ wishBtn.addEventListener('click', () => {
+ const checkAuth = () => {
+ try { return typeof firebase !== 'undefined' && firebase.apps.length && firebase.auth().currentUser; }
+ catch(_) { return true; }
+ };
+ if (!checkAuth()) {
+ if (typeof showToast !== 'undefined') showToast('Sign in to save to your Wishlist ♥', 'error');
+ return;
+ }
+ if (!pid || typeof Wishlist === 'undefined') return;
+ const added = Wishlist.toggle(pid);
+ const sv = wishBtn.querySelector('svg path');
+ if (sv) sv.setAttribute('fill', added ? 'currentColor' : 'none');
+ wishBtn.classList.toggle('is-wishlisted', added);
+ if (typeof showToast !== 'undefined') showToast(added ? 'Saved to Wishlist ♥' : 'Removed from Wishlist');
+ if (typeof updateWishlistBadge !== 'undefined') updateWishlistBadge();
+ });
+ }, 100);
+ });
+  </script>
+
+  <!-- ═══ STICKY ADD TO CART BAR ═══ -->
+  <div class="sticky-atc-bar" id="stickyAtcBar" aria-hidden="true">
+    <div class="sticky-atc-bar__inner">
+      <div class="sticky-atc-bar__info">
+        <span class="sticky-atc-bar__name" id="stickyAtcName">Product</span>
+        <div class="sticky-atc-bar__divider"></div>
+        <div class="sticky-atc-bar__meta">
+          <div class="sticky-atc-bar__size">
+            Size: <span class="sticky-atc-bar__size-value no-size" id="stickyAtcSize">—</span>
+          </div>
+          <span class="sticky-atc-bar__price" id="stickyAtcPrice">Rs. 0</span>
+        </div>
+      </div>
+      <div class="sticky-atc-bar__actions">
+        <button class="sticky-atc-bar__btn" id="stickyAtcBtn" type="button" aria-label="Add to Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="sticky-atc-bar__btn-text">Add to Cart</span>
+        </button>
+      </div>
     </div>
-
-    <!-- Header / Navigation -->
-    <header class="header">
-        <div class="header-container">
-            <button class="mobile-menu-btn" aria-label="Toggle menu">
-                <i class="fas fa-bars"></i>
-            </button>
-
-            <a href="index.html" class="logo">
-                <h1>TEJASVIN</h1>
-            </a>
-
-            <nav class="desktop-nav">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="#" class="active">Catalog</a></li>
-                    <li><a href="#">Contact Us</a></li>
-                </ul>
-            </nav>
-
-            <div class="header-actions">
-                <a href="#" aria-label="Search"><i class="fas fa-search"></i></a>
-                <a href="#" aria-label="Log in" class="hide-mobile"><i class="far fa-user"></i></a>
-                <a href="checkout.html" aria-label="Cart" class="cart-icon">
-                    <i class="fas fa-shopping-bag"></i>
-                    <span class="cart-count" id="cartBadge">0</span>
-                </a>
-            </div>
-        </div>
-
-        <nav class="mobile-nav" id="mobileNav">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="#">Catalog</a></li>
-                <li><a href="#">Contact Us</a></li>
-                <li><a href="#">Log in</a></li>
-                <li class="mobile-socials">
-                    <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
-                </li>
-            </ul>
-        </nav>
-    </header>
-
-    <main id="MainContent">
-        <nav class="breadcrumbs container" aria-label="breadcrumbs">
-            <ol>
-                <li><a href="index.html">Home</a></li>
-                <li><i class="fas fa-chevron-right"></i></li>
-                <li><a href="#">Catalog</a></li>
-                <li><i class="fas fa-chevron-right"></i></li>
-                <li aria-current="page">ABHIMANYU Oversized Tee</li>
-            </ol>
-        </nav>
-
-        <section class="product-detail section-padding container">
-            <div class="product-layout">
-                
-                <!-- Product Image Gallery -->
-                <div class="product-gallery">
-                    <div class="main-image-container">
-                        <span class="badge sale-badge">Sale</span>
-                        <img src="https://placehold.co/600x800/1a1a1a/e0e0e0?text=ABHIMANYU" alt="ABHIMANYU Oversized Tee Front" class="main-image" id="mainProductImage">
-                    </div>
-                    <div class="thumbnail-list">
-                        <img src="https://placehold.co/600x800/1a1a1a/e0e0e0?text=ABHIMANYU" alt="Thumbnail 1" class="thumbnail active-thumb" onclick="updateMainImage(this)">
-                        <img src="https://placehold.co/600x800/1a1a1a/e0e0e0?text=BACK+VIEW" alt="Thumbnail 2" class="thumbnail" onclick="updateMainImage(this)">
-                        <img src="https://placehold.co/600x800/1a1a1a/e0e0e0?text=DETAIL" alt="Thumbnail 3" class="thumbnail" onclick="updateMainImage(this)">
-                    </div>
-                </div>
-
-                <!-- Product Information Form -->
-                <div class="product-info-column">
-                    <h1 class="product-title-large">ABHIMANYU Oversized Tee</h1>
-                    
-                    <div class="product-price-large">
-                        <span class="price-sale">Rs. 999.00</span>
-                        <span class="price-regular">Rs. 1,499.00</span>
-                        <span class="tax-note">Tax included.</span>
-                    </div>
-
-                    <form class="add-to-cart-form" id="addToCartForm">
-                        <input type="hidden" id="productName" value="ABHIMANYU Oversized Tee">
-                        <input type="hidden" id="productPrice" value="999">
-                        
-                        <div class="form-group selector-group">
-                            <label>Size</label>
-                            <div class="size-options">
-                                <label class="size-btn">
-                                    <input type="radio" name="size" value="S" required>
-                                    <span>S</span>
-                                </label>
-                                <label class="size-btn">
-                                    <input type="radio" name="size" value="M">
-                                    <span>M</span>
-                                </label>
-                                <label class="size-btn">
-                                    <input type="radio" name="size" value="L">
-                                    <span>L</span>
-                                </label>
-                                <label class="size-btn">
-                                    <input type="radio" name="size" value="XL">
-                                    <span>XL</span>
-                                </label>
-                                <label class="size-btn">
-                                    <input type="radio" name="size" value="XXL">
-                                    <span>XXL</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="form-group quantity-wrapper">
-                            <label for="quantity">Quantity</label>
-                            <div class="quantity-input">
-                                <button type="button" class="qty-btn minus"><i class="fas fa-minus"></i></button>
-                                <input type="number" id="quantity" name="quantity" value="1" min="1" readonly>
-                                <button type="button" class="qty-btn plus"><i class="fas fa-plus"></i></button>
-                            </div>
-                        </div>
-
-                        <div class="form-actions">
-                            <button type="button" class="btn btn-outline btn-full add-cart-btn" id="addToCartBtn">Add to cart</button>
-                            <button type="submit" class="btn btn-primary btn-full buy-now-btn">Buy it now</button>
-                        </div>
-                    </form>
-
-                    <div class="product-description">
-                        <h3>Description</h3>
-                        <p>The Abhimanyu Oversized Tee embodies the fearless spirit and unyielding focus of the young warrior. Designed for those who step into challenges without hesitation.</p>
-                        <ul>
-                            <li>240 GSM Premium Cotton</li>
-                            <li>Oversized Drop Shoulder Fit</li>
-                            <li>High-Density Puff Print detailing</li>
-                            <li>Bio-washed for maximum comfort</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Placeholder for related products -->
-        <section class="section-padding container text-center">
-            <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 2rem;">You may also like</h2>
-            <p>More products coming soon.</p>
-        </section>
-
-    </main>
-
-    <!-- Footer (Same as index) -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h3 class="footer-title">Quick links</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">Search</a></li>
-                        <li><a href="#">Terms of Service</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col newsletter-col">
-                    <h3 class="footer-title">Subscribe to our emails</h3>
-                    <form class="newsletter-form">
-                        <div class="input-group">
-                            <input type="email" placeholder="Email" required aria-label="Email Address">
-                            <button type="submit" aria-label="Subscribe"><i class="fas fa-arrow-right"></i></button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div class="copyright">
-                    <p>&copy; 2026, <a href="#">TEJASVIN</a></p>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="script.js"></script>
+  </div>
 </body>
+
 </html>
